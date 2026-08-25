@@ -1,0 +1,637 @@
+/* =========================================================
+   RESET
+========================================================= */
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+
+/* =========================================================
+   BODY
+========================================================= */
+
+body {
+    font-family: Arial, Helvetica, sans-serif;
+
+    background: #f76b70;
+
+    color: #222;
+
+    min-height: 100vh;
+}
+
+
+/* =========================================================
+   SECTION WHY US
+========================================================= */
+
+.why-us {
+    width: 100%;
+
+    min-height: 100vh;
+
+    display: flex;
+
+    justify-content: center;
+    align-items: center;
+
+    padding: 70px 30px;
+}
+
+
+/* =========================================================
+   CONTAINER PRINCIPAL
+========================================================= */
+
+.why-us-container {
+
+    width: min(1180px, 100%);
+
+    min-height: 430px;
+
+    background: #ffffff;
+
+    border: 2px solid rgba(210, 50, 60, 0.55);
+
+    border-radius: 20px;
+
+    padding: 55px 60px;
+
+    display: grid;
+
+    grid-template-columns: 0.95fr 1.25fr;
+
+    gap: 60px;
+
+    position: relative;
+
+    overflow: hidden;
+
+    box-shadow:
+        0 20px 50px rgba(0, 0, 0, 0.10);
+
+    animation: containerAppear 0.8s ease forwards;
+}
+
+
+/* petite décoration */
+
+.why-us-container::before {
+
+    content: "";
+
+    position: absolute;
+
+    width: 180px;
+    height: 180px;
+
+    border-radius: 50%;
+
+    background: rgba(239, 68, 68, 0.05);
+
+    top: -90px;
+    right: -90px;
+
+    pointer-events: none;
+}
+
+
+.why-us-container::after {
+
+    content: "";
+
+    position: absolute;
+
+    width: 120px;
+    height: 120px;
+
+    border-radius: 50%;
+
+    background: rgba(239, 68, 68, 0.04);
+
+    bottom: -60px;
+    left: -60px;
+
+    pointer-events: none;
+}
+
+
+/* =========================================================
+   INTRODUCTION
+========================================================= */
+
+.why-us-introduction {
+
+    display: flex;
+
+    flex-direction: column;
+
+    justify-content: center;
+
+    position: relative;
+
+    z-index: 2;
+}
+
+
+/* =========================================================
+   LABEL
+========================================================= */
+
+.section-label {
+
+    display: inline-block;
+
+    width: fit-content;
+
+    font-size: 12px;
+
+    font-weight: 700;
+
+    letter-spacing: 2px;
+
+    color: #555;
+
+    margin-bottom: 12px;
+
+    position: relative;
+}
+
+
+.section-label::after {
+
+    content: "";
+
+    display: block;
+
+    width: 48px;
+
+    height: 3px;
+
+    background: #dbd4d4;
+
+    margin-top: 6px;
+
+    border-radius: 10px;
+}
+
+
+/* =========================================================
+   TITRE
+========================================================= */
+
+.why-us-introduction h1 {
+
+    font-family: Georgia, "Times New Roman", serif;
+
+    font-size: clamp(32px, 4vw, 46px);
+
+    font-weight: 500;
+
+    line-height: 1.12;
+
+    color: #171717;
+
+    margin-bottom: 22px;
+}
+
+
+.why-us-introduction h1 span {
+
+    color: #d93c45;
+}
+
+
+/* =========================================================
+   DESCRIPTION
+========================================================= */
+
+.why-us-introduction p {
+
+    max-width: 400px;
+
+    font-size: 14px;
+
+    line-height: 1.8;
+
+    color: #666;
+
+    margin-bottom: 28px;
+}
+
+
+/* =========================================================
+   BOUTON
+========================================================= */
+
+.why-us-button {
+
+    width: fit-content;
+
+    display: inline-flex;
+
+    align-items: center;
+
+    gap: 12px;
+
+    padding: 12px 20px;
+
+    background: #e53943;
+
+    color: white;
+
+    text-decoration: none;
+
+    font-size: 12px;
+
+    font-weight: 700;
+
+    letter-spacing: 0.5px;
+
+    border-radius: 4px;
+
+    transition:
+        background 0.3s ease,
+        transform 0.3s ease,
+        box-shadow 0.3s ease;
+}
+
+
+.why-us-button i {
+
+    font-size: 11px;
+
+    transition: transform 0.3s ease;
+}
+
+
+.why-us-button:hover {
+
+    background: #c92e38;
+
+    transform: translateY(-3px);
+
+    box-shadow:
+        0 8px 20px rgba(229, 57, 67, 0.25);
+}
+
+
+.why-us-button:hover i {
+
+    transform: translateX(4px);
+}
+
+
+/* =========================================================
+   FEATURES
+========================================================= */
+
+.why-us-features {
+
+    display: grid;
+
+    grid-template-columns: 1fr 1fr;
+
+    align-content: center;
+
+    position: relative;
+
+    z-index: 2;
+}
+
+
+/* =========================================================
+   FEATURE
+========================================================= */
+
+.feature {
+
+    display: flex;
+
+    align-items: flex-start;
+
+    gap: 15px;
+
+    padding: 22px 25px;
+
+    min-height: 110px;
+
+    transition:
+        transform 0.3s ease,
+        background 0.3s ease;
+}
+
+
+/* séparateur vertical */
+
+.feature:nth-child(2n) {
+
+    border-left: 1px solid #ddd;
+}
+
+
+/* séparateur horizontal */
+
+.feature:nth-child(n + 3) {
+
+    border-top: 1px solid #ddd;
+}
+
+
+/* =========================================================
+   ICON
+========================================================= */
+
+.feature-icon {
+
+    flex-shrink: 0;
+
+    width: 42px;
+    height: 42px;
+
+    display: flex;
+
+    justify-content: center;
+    align-items: center;
+
+    border: 1px solid rgba(229, 57, 67, 0.35);
+
+    border-radius: 50%;
+
+    color: #e53943;
+
+    font-size: 16px;
+
+    transition:
+        background 0.3s ease,
+        color 0.3s ease,
+        transform 0.3s ease;
+}
+
+
+/* =========================================================
+   CONTENU FEATURE
+========================================================= */
+
+.feature-content h2 {
+
+    font-size: 16px;
+
+    font-weight: 600;
+
+    color: #333;
+
+    margin-bottom: 7px;
+}
+
+
+.feature-content p {
+
+    font-size: 12px;
+
+    line-height: 1.6;
+
+    color: #777;
+
+    max-width: 210px;
+}
+
+
+/* =========================================================
+   HOVER FEATURE
+========================================================= */
+
+.feature:hover {
+
+    transform: translateY(-4px);
+
+    background: rgba(229, 57, 67, 0.025);
+}
+
+
+.feature:hover .feature-icon {
+
+    background: #e53943;
+
+    color: #ffffff;
+
+    transform: scale(1.08);
+}
+
+
+/* =========================================================
+   ANIMATION PRINCIPALE
+========================================================= */
+
+@keyframes containerAppear {
+
+    from {
+
+        opacity: 0;
+
+        transform:
+            translateY(30px)
+            scale(0.98);
+    }
+
+    to {
+
+        opacity: 1;
+
+        transform:
+            translateY(0)
+            scale(1);
+    }
+}
+
+
+/* =========================================================
+   ANIMATION DES FEATURES
+========================================================= */
+
+.feature {
+
+    opacity: 0;
+
+    animation: featureAppear 0.6s ease forwards;
+}
+
+
+.feature:nth-child(1) {
+    animation-delay: 0.25s;
+}
+
+
+.feature:nth-child(2) {
+    animation-delay: 0.35s;
+}
+
+
+.feature:nth-child(3) {
+    animation-delay: 0.45s;
+}
+
+
+.feature:nth-child(4) {
+    animation-delay: 0.55s;
+}
+
+
+@keyframes featureAppear {
+
+    from {
+
+        opacity: 0;
+
+        transform:
+            translateX(25px);
+    }
+
+    to {
+
+        opacity: 1;
+
+        transform:
+            translateX(0);
+    }
+}
+
+
+/* =========================================================
+   TABLETTE
+========================================================= */
+
+@media (max-width: 900px) {
+
+    .why-us-container {
+
+        grid-template-columns: 1fr;
+
+        gap: 35px;
+
+        padding: 45px;
+    }
+
+    .why-us-introduction {
+
+        align-items: center;
+
+        text-align: center;
+    }
+
+    .why-us-introduction p {
+
+        max-width: 600px;
+    }
+
+    .section-label {
+
+        margin-left: auto;
+        margin-right: auto;
+    }
+
+}
+
+
+/* =========================================================
+   MOBILE
+========================================================= */
+
+@media (max-width: 650px) {
+
+    .why-us {
+
+        padding: 30px 15px;
+    }
+
+
+    .why-us-container {
+
+        padding: 35px 25px;
+
+        border-radius: 15px;
+
+        gap: 30px;
+    }
+
+
+    .why-us-introduction h1 {
+
+        font-size: 32px;
+    }
+
+
+    .why-us-introduction p {
+
+        font-size: 13px;
+
+        line-height: 1.7;
+    }
+
+
+    .why-us-features {
+
+        grid-template-columns: 1fr;
+    }
+
+
+    .feature {
+
+        padding: 20px 0;
+
+        border-left: none !important;
+
+        border-top: 1px solid #ddd !important;
+    }
+
+
+    .feature:first-child {
+
+        border-top: none !important;
+    }
+
+
+    .feature-content p {
+
+        max-width: none;
+    }
+
+}
+
+
+/* =========================================================
+   PETITS TELEPHONES
+========================================================= */
+
+@media (max-width: 400px) {
+
+    .why-us-container {
+
+        padding: 30px 20px;
+    }
+
+
+    .why-us-introduction h1 {
+
+        font-size: 28px;
+    }
+
+
+    .feature {
+
+        gap: 12px;
+    }
+
+
+    .feature-icon {
+
+        width: 38px;
+        height: 38px;
+
+        font-size: 14px;
+    }
+
+}

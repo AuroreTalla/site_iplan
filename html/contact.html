@@ -1,0 +1,190 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Contact — IPLANS S.A</title>
+    <meta name="description" content="Contactez IPLANS S.A pour discuter de votre projet de logiciel ou d'ERP sur mesure.">
+
+    <link href="../css/index.css" rel="stylesheet">
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.3.1/css/all.min.css"
+        integrity="sha512-QeR2VH+lsBE5LSAe1Q5EnTBbe7XTBubt8dG93Y7gidSgdMCr8nVqKcfKAMyN96SV8KDbZVTDXChatu5G2KQGzg=="
+        crossorigin="anonymous" referrerpolicy="no-referrer"
+    />
+    
+
+</head>
+<body>
+
+    <header class="navbar">
+        <a href="index.html" class="logo-link">
+            <div class="logo-mark">
+                <span class="logo-word"><span class="accent">i</span>PLANS<span class="sa">S.A</span></span>
+                <span class="logo-tagline">Un monde meilleur, ensemble</span>
+            </div>
+        </a>
+
+        <nav class="nav-links">
+            <a href="index.html">Accueil</a>
+            <a href="about.html">À propos</a>
+            <a href="services.html">Nos Services</a>
+            <a href="contact.html" class="active">Contact</a>
+        </nav>
+
+        <nav class="nav-social">
+            <a href="mailto:info@iplans.cm" aria-label="Email"><i class="fa-solid fa-envelope"></i></a>
+            <a href="https://www.linkedin.com/company/iplans" target="_blank" aria-label="LinkedIn"><i class="fa-brands fa-linkedin-in"></i></a>
+            <a href="tel:233472866" aria-label="Téléphone"><i class="fa-solid fa-phone"></i></a>
+            <a href="https://www.facebook.com/iplanscm" target="_blank" aria-label="Facebook"><i class="fa-brands fa-facebook-f"></i></a>
+        </nav>
+    </header>
+
+    <!-- PAGE HEADER -->
+    <section class="page-header">
+        <div class="container">
+            <span class="eyebrow">Contact</span>
+            <h1>Une question ? Un projet ? Parlons-en.</h1>
+            <p>Notre équipe est à votre écoute pour comprendre votre activité et vous proposer une solution adaptée.</p>
+        </div>
+    </section>
+
+    <!-- CONTACT SECTION -->
+    <section class="section">
+        <div class="container">
+            <div class="contact-layout">
+
+                <div class="contact-info-card">
+                    <h3>IPLANS S.A</h3>
+                    <p>Douala, Cameroun</p>
+
+                    <div class="contact-item">
+                        <div class="ic"><i class="fa-solid fa-location-dot"></i></div>
+                        <div>
+                            <div class="label">Adresse</div>
+                            <div class="value">B.P 8908, Douala, Cameroun</div>
+                        </div>
+                    </div>
+                    <div class="contact-item">
+                        <div class="ic"><i class="fa-solid fa-phone"></i></div>
+                        <div>
+                            <div class="label">Téléphone</div>
+                            <div class="value"><a href="tel:233472866">233 472 866</a></div>
+                        </div>
+                    </div>
+                    <div class="contact-item">
+                        <div class="ic"><i class="fa-solid fa-envelope"></i></div>
+                        <div>
+                            <div class="label">Email</div>
+                            <div class="value"><a href="mailto:info@iplans.cm">info@iplans.cm</a></div>
+                        </div>
+                    </div>
+                    <div class="contact-item">
+                        <div class="ic"><i class="fa-solid fa-globe"></i></div>
+                        <div>
+                            <div class="label">Site web</div>
+                            <div class="value"><a href="http://iplans.cm" target="_blank">www.iplans.cm</a></div>
+                        </div>
+                    </div>
+
+                    <div class="contact-social">
+                        <a href="mailto:info@iplans.cm" aria-label="Email"><i class="fa-solid fa-envelope"></i></a>
+                        <a href="https://www.linkedin.com/company/iplans" target="_blank" aria-label="LinkedIn"><i class="fa-brands fa-linkedin-in"></i></a>
+                        <a href="https://www.facebook.com/iplanscm" target="_blank" aria-label="Facebook"><i class="fa-brands fa-facebook-f"></i></a>
+                    </div>
+                </div>
+
+                <div class="contact-form-card">
+                    <h3>Nous contacter</h3>
+                    <p>Décrivez-nous votre projet, nous revenons vers vous rapidement.</p>
+
+                    <form action="#" method="POST">
+                        <div class="form-grid">
+                            <div class="field">
+                                <label for="name">Nom</label>
+                                <input type="text" id="name" name="name" placeholder="Votre nom" required>
+                            </div>
+                            <div class="field">
+                                <label for="email">Email</label>
+                                <input type="email" id="email" name="email" placeholder="vous@entreprise.com" required>
+                            </div>
+                            <div class="field">
+                                <label for="phone">Téléphone</label>
+                                <input type="tel" id="phone" name="phone" placeholder="+237 6 00 00 00 00">
+                            </div>
+                            <div class="field">
+                                <label for="company">Entreprise</label>
+                                <input type="text" id="company" name="company" placeholder="Nom de votre entreprise">
+                            </div>
+                            <div class="field full">
+                                <label for="message">Votre message</label>
+                                <textarea id="message" name="message" rows="5" placeholder="Parlez-nous de votre projet..." required></textarea>
+                            </div>
+                        </div>
+                        <button type="submit" class="btn btn-primary">Envoyer le message</button>
+                    </form>
+                </div>
+
+            </div>
+
+            <div class="map-embed">
+                <iframe
+                    src="https://www.google.com/maps?q=Douala,Cameroun&output=embed"
+                    loading="lazy"
+                    referrerpolicy="no-referrer-when-downgrade"
+                    title="Localisation IPLANS S.A - Douala, Cameroun">
+                </iframe>
+            </div>
+        </div>
+    </section>
+
+    <footer>
+        <div class="container">
+            <div class="footer-top">
+                <div class="footer-brand">
+                    <span class="logo-word" style="color:#fff;"><span class="accent">i</span>PLANS<span class="sa">S.A</span></span>
+                    <p>Éditeur de logiciels et de solutions ERP au service des entreprises camerounaises et africaines depuis 2006.</p>
+                </div>
+                <div class="footer-col">
+                    <h4>Navigation</h4>
+                    <ul>
+                        <li><a href="index.html">Accueil</a></li>
+                        <li><a href="about.html">À propos</a></li>
+                        <li><a href="services.html">Nos Services</a></li>
+                        <li><a href="contact.html">Contact</a></li>
+                    </ul>
+                </div>
+                <div class="footer-col">
+                    <h4>Secteurs</h4>
+                    <ul>
+                        <li><a href="services.html">Santé</a></li>
+                        <li><a href="services.html">Hôtellerie & Restauration</a></li>
+                        <li><a href="services.html">Chaîne logistique</a></li>
+                    </ul>
+                </div>
+                <div class="footer-col">
+                    <h4>Contact</h4>
+                    <ul>
+                        <li><a href="mailto:info@iplans.cm">info@iplans.cm</a></li>
+                        <li><a href="tel:233472866">233 472 866</a></li>
+                        <li><a href="contact.html">B.P 8908, Douala, Cameroun</a></li>
+                    </ul>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2026 IPLANS S.A — Tous droits réservés</p>
+                <div class="footer-social">
+                    <a href="mailto:info@iplans.cm" aria-label="Email"><i class="fa-solid fa-envelope"></i></a>
+                    <a href="https://www.linkedin.com/company/iplans" target="_blank" aria-label="LinkedIn"><i class="fa-brands fa-linkedin-in"></i></a>
+                    <a href="https://www.facebook.com/iplanscm" target="_blank" aria-label="Facebook"><i class="fa-brands fa-facebook-f"></i></a>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+</body>
+</html>

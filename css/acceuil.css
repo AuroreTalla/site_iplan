@@ -1,0 +1,553 @@
+.container {
+    width: 100%;
+    max-width: var(--container-width);
+    margin: 0 auto;
+    padding-left: 32px;
+    padding-right: 32px;
+}
+
+
+/* =========================================================
+   NAVIGATION PRINCIPALE
+========================================================= */
+
+.main-navigation {
+    position: absolute;
+    top: 0;
+    left: 0;
+
+    width: 100%;
+
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+
+    gap: 30px;
+
+    padding: 18px 40px;
+
+    background: transparent;
+
+    border: none;
+    box-shadow: none;
+
+    z-index: 1000;
+
+    transition:
+        background-color var(--transition-normal),
+        backdrop-filter var(--transition-normal),
+        box-shadow var(--transition-normal);
+}
+
+
+/* Dégradé sous la navigation */
+
+.main-navigation::before {
+    content: "";
+
+    position: absolute;
+
+    top: 0;
+    left: 0;
+    right: 0;
+
+    height: 120px;
+
+    background: linear-gradient(
+        to bottom,
+        rgba(6, 14, 26, 0.65),
+        rgba(6, 14, 26, 0)
+    );
+
+    pointer-events: none;
+
+    z-index: -1;
+}
+
+
+/* Navigation lorsqu'elle est passée sur un fond clair.
+   Compatible avec un JS qui ajoute .is-light */
+
+.main-navigation.is-light {
+    background: rgba(255, 255, 255, 0.96);
+
+    backdrop-filter: blur(14px);
+
+    box-shadow: var(--shadow-sm);
+}
+
+.main-navigation.is-light::before {
+    display: none;
+}
+
+
+/* =========================================================
+   LOGO
+========================================================= */
+
+.main-navigation__logo-link {
+    text-decoration: none;
+
+    display: inline-flex;
+    align-items: center;
+
+    position: relative;
+    z-index: 2;
+
+    flex-shrink: 0;
+}
+
+.main-navigation__logo {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.main-navigation__logo img {
+    width: 150px;
+    height: 60px;
+
+    object-fit: contain;
+}
+
+
+/* =========================================================
+   MENU
+========================================================= */
+
+.main-navigation__menu {
+    display: flex;
+    align-items: center;
+
+    gap: 38px;
+
+    position: relative;
+    z-index: 2;
+}
+
+.main-navigation__link {
+    position: relative;
+
+    color: rgba(255, 255, 255, 0.90);
+
+    font-size: 0.94rem;
+    font-weight: 600;
+
+    text-decoration: none;
+
+    padding: 8px 0;
+
+    transition:
+        color var(--transition-fast),
+        opacity var(--transition-fast);
+}
+
+
+/* Ligne sous le lien */
+
+.main-navigation__link::after {
+    content: "";
+
+    position: absolute;
+
+    left: 0;
+    bottom: 0;
+
+    width: 0;
+    height: 2px;
+
+    border-radius: 10px;
+
+    background: var(--secondary);
+
+    transition: width var(--transition-normal);
+}
+
+.main-navigation__link:hover {
+    color: var(--white);
+}
+
+.main-navigation__link:hover::after,
+.main-navigation__link.active::after {
+    width: 100%;
+}
+
+.main-navigation__link.active {
+    color: var(--white);
+}
+
+
+/* Navigation sur fond clair */
+
+.main-navigation.is-light .main-navigation__link {
+    color: var(--heading);
+}
+
+.main-navigation.is-light .main-navigation__link:hover,
+.main-navigation.is-light .main-navigation__link.active {
+    color: var(--primary-dark);
+}
+
+
+/* =========================================================
+   RÉSEAUX SOCIAUX NAVBAR
+========================================================= */
+
+.main-navigation__social-links {
+    display: flex;
+    align-items: center;
+
+    gap: 10px;
+
+    position: relative;
+    z-index: 2;
+}
+
+.main-navigation__social-link {
+    width: 36px;
+    height: 36px;
+
+    border-radius: 50%;
+
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+
+    background: rgba(255, 255, 255, 0.08);
+
+    border: 1px solid rgba(255, 255, 255, 0.12);
+
+    color: rgba(255, 255, 255, 0.88);
+
+    text-decoration: none;
+
+    font-size: 0.9rem;
+
+    transition:
+        background-color var(--transition-fast),
+        color var(--transition-fast),
+        transform var(--transition-fast),
+        border-color var(--transition-fast);
+}
+
+.main-navigation__social-link:hover {
+    background: var(--primary);
+    border-color: var(--primary);
+    color: var(--white);
+
+    transform: translateY(-2px);
+}
+
+.main-navigation.is-light .main-navigation__social-link {
+    /*background: var(--light);*/
+    border-color: var(--border);
+    color: var(--heading);
+}
+
+/* =========================================================
+   HERO
+========================================================= */
+
+.home-hero {
+    position: relative;
+
+    min-height: 100vh;
+
+    display: flex;
+    align-items: center;
+
+    overflow: hidden;
+
+    background:
+        linear-gradient(
+            120deg,
+            var(--navy) 0%,
+            var(--navy-soft) 100%
+        );
+}
+
+
+/* Background */
+
+.home-hero__background {
+    position: absolute;
+
+    inset: 0;
+
+    background-image:
+        linear-gradient(
+            100deg,
+            rgba(6, 14, 26, 0.70) 0%,
+            rgba(8, 20, 36, 0.90) 35%,
+            rgba(11, 22, 38, 0.62) 60%,
+            rgba(11, 22, 38, 0.40) 100%
+        ),
+        url('../assets/Digital Efficiency.jpeg');
+
+    background-size: cover;
+
+    background-position: center right;
+
+    background-repeat: no-repeat;
+
+    transform: scale(1.02);
+
+    z-index: 0;
+}
+
+
+/* Lumière bleue */
+
+.home-hero::after {
+    content: "";
+
+    position: absolute;
+
+    width: 500px;
+    height: 500px;
+
+    right: -250px;
+    bottom: -250px;
+
+    border-radius: 50%;
+
+    background:
+        radial-gradient(
+            circle,
+            rgba(21, 153, 213, 0.18),
+            transparent 70%
+        );
+
+    pointer-events: none;
+}
+
+
+/* Contenu */
+
+.home-hero__content {
+    position: relative;
+
+    z-index: 2;
+
+    max-width: 700px;
+
+    padding: 150px 0 100px;
+}
+
+/* Titre */
+
+.home-hero__title {
+    color: var(--white);
+
+    font-size: clamp(2.1rem, 4.5vw, 3.2rem);
+
+    font-weight: 800;
+
+    line-height: 1.12;
+
+    margin-bottom: 22px;
+
+    max-width: 680px;
+}
+
+.home-hero__title span {
+    color: var(--primary);
+}
+
+
+/* Description */
+
+.home-hero__description {
+    color: rgba(255, 255, 255, 0.80);
+
+    font-size: 1.08rem;
+
+    line-height: 1.75;
+
+    max-width: 590px;
+
+    margin-bottom: 36px;
+}
+
+
+/* Actions */
+
+.home-hero__actions {
+    display: flex;
+
+    gap: 16px;
+
+    flex-wrap: wrap;
+
+    margin-bottom: 70px;
+}
+
+
+/* Statistiques */
+
+.home-hero__statistics {
+    display: grid;
+
+    grid-template-columns:
+        repeat(4, minmax(100px, 1fr));
+
+    gap: 40px;
+
+    padding-top: 20px;
+
+    border-top:
+        1px solid rgba(255, 255, 255, 0.12);
+    width: min(100%, 850px);
+
+     margin-left: 30%;
+}
+
+.home-hero__statistic {
+    min-width: 0;
+     text-align: center;
+}
+
+.home-hero__statistic-number {
+    font-family: 'Manrope', sans-serif;
+
+    font-weight: 800;
+
+    font-size: 1.7rem;
+
+    color: var(--white);
+
+    line-height: 1.2;
+}
+
+.home-hero__statistic-label {
+    font-size: 0.76rem;
+
+    line-height: 1.4;
+
+    color: rgba(255, 255, 255, 0.58);
+
+    margin: 6px auto 0;
+
+    max-width: 130px;
+}
+
+@media (max-width: 720px) {
+
+    /* Navbar */
+
+    .main-navigation {
+        padding: 14px 20px;
+
+        gap: 10px;
+    }
+
+    .main-navigation__logo img {
+        width: 125px;
+
+        height: 52px;
+    }
+
+    .main-navigation__menu {
+        display: none;
+    }
+
+    .main-navigation__social-links {
+        gap: 6px;
+    }
+
+    .main-navigation__social-link {
+        width: 32px;
+        height: 32px;
+
+        font-size: 0.8rem;
+    }
+
+
+    /* Container */
+
+    .container {
+        padding-left: 20px;
+        padding-right: 20px;
+    }
+
+
+    /* Sections */
+
+    .section-padding {
+        padding: 70px 0;
+    }
+
+
+    /* Hero */
+
+    .home-hero {
+        min-height: 100svh;
+    }
+
+    .home-hero__content {
+        padding: 130px 0 70px;
+    }
+
+    .home-hero__title {
+        font-size:
+            clamp(2.1rem, 10vw, 3rem);
+    }
+
+    .home-hero__description {
+        font-size: 1rem;
+    }
+
+    .home-hero__actions {
+        flex-direction: column;
+
+        align-items: stretch;
+
+        margin-bottom: 45px;
+    }
+
+    .home-hero__actions .button {
+        width: 100%;
+    }
+
+    .home-hero__statistics {
+        grid-template-columns:
+            repeat(2, 1fr);
+
+        gap: 26px 20px;
+    }
+
+
+    /* Section heading */
+
+    .section-heading {
+        margin-bottom: 40px;
+    }
+
+    .section-heading__title {
+        font-size: 1.8rem;
+    }
+
+}
+
+
+/* =========================================================
+   PETITS ÉCRANS
+========================================================= */
+
+@media (max-width: 480px) {
+    .home-hero__title {
+        font-size: 2.15rem;
+    }
+
+    .home-hero__statistics {
+        gap: 22px 15px;
+    }
+
+    .home-hero__statistic-number {
+        font-size: 1.45rem;
+    }
+
+    .home-hero__statistic-label {
+        font-size: 0.70rem;
+    }
+}
