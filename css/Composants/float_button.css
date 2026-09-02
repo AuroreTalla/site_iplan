@@ -1,0 +1,91 @@
+/* =========================================================
+   BOUTON RETOUR EN HAUT
+========================================================= */
+
+.float-button {
+
+    position: fixed;
+
+    right: 25px;
+
+    bottom: 25px;
+
+    width: 48px;
+
+    height: 48px;
+
+    display: flex;
+
+    align-items: center;
+
+    justify-content: center;
+
+    border-radius: 50%;
+
+    background: var(--primary);
+
+    color: var(--white);
+
+    text-decoration: none;
+
+    font-size: 1rem;
+
+    box-shadow:
+        0 8px 22px rgba(0, 0, 0, 0.18);
+
+    z-index: 9999;
+
+    opacity: 0;
+
+    visibility: hidden;
+
+    transform: translateY(15px);
+
+    transition:
+        opacity 0.3s ease,
+        visibility 0.3s ease,
+        transform 0.3s ease,
+        background-color 0.3s ease;
+}
+
+
+/* Bouton visible */
+
+.float-button.is-visible {
+
+    opacity: 1;
+
+    visibility: visible;
+
+    transform: translateY(0);
+}
+
+
+/* Hover */
+
+.float-button:hover {
+
+    background: var(--primary-dark);
+
+    transform: translateY(-3px);
+}
+
+
+/* =========================================================
+   MOBILE
+========================================================= */
+
+@media (max-width: 600px) {
+
+    .float-button {
+
+        width: 44px;
+
+        height: 44px;
+
+        right: 18px;
+
+        bottom: 18px;
+    }
+
+}

@@ -1,10 +1,4 @@
-.container {
-    width: 100%;
-    max-width: var(--container-width);
-    margin: 0 auto;
-    padding-left: 32px;
-    padding-right: 32px;
-}
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Manrope:wght@500;600;700;800&display=swap');
 
 
 /* =========================================================
@@ -245,194 +239,98 @@
 }
 
 /* =========================================================
-   HERO
+   SÉLECTEUR DE LANGUE
 ========================================================= */
 
-.home-hero {
-    position: relative;
-
-    min-height: 100vh;
-
+.main-navigation__language {
     display: flex;
+
     align-items: center;
 
-    overflow: hidden;
+    gap: 8px;
 
-    background:
-        linear-gradient(
-            120deg,
-            var(--navy) 0%,
-            var(--navy-soft) 100%
-        );
-}
-
-
-/* Background */
-
-.home-hero__background {
-    position: absolute;
-
-    inset: 0;
-
-    background-image:
-        linear-gradient(
-            100deg,
-            rgba(6, 14, 26, 0.70) 0%,
-            rgba(8, 20, 36, 0.90) 35%,
-            rgba(11, 22, 38, 0.62) 60%,
-            rgba(11, 22, 38, 0.40) 100%
-        ),
-        url('../assets/Digital Efficiency.jpeg');
-
-    background-size: cover;
-
-    background-position: center right;
-
-    background-repeat: no-repeat;
-
-    transform: scale(1.02);
-
-    z-index: 0;
-}
-
-
-/* Lumière bleue */
-
-.home-hero::after {
-    content: "";
-
-    position: absolute;
-
-    width: 500px;
-    height: 500px;
-
-    right: -250px;
-    bottom: -250px;
-
-    border-radius: 50%;
-
-    background:
-        radial-gradient(
-            circle,
-            rgba(21, 153, 213, 0.18),
-            transparent 70%
-        );
-
-    pointer-events: none;
-}
-
-
-/* Contenu */
-
-.home-hero__content {
     position: relative;
 
     z-index: 2;
 
-    max-width: 700px;
-
-    padding: 150px 0 100px;
-}
-
-/* Titre */
-
-.home-hero__title {
-    color: var(--white);
-
-    font-size: clamp(2.1rem, 4.5vw, 3.2rem);
-
-    font-weight: 800;
-
-    line-height: 1.12;
-
-    margin-bottom: 22px;
-
-    max-width: 680px;
-}
-
-.home-hero__title span {
-    color: var(--primary);
+    flex-shrink: 0;
 }
 
 
-/* Description */
+.main-navigation__language-link {
 
-.home-hero__description {
-    color: rgba(255, 255, 255, 0.80);
+    border: none;
 
-    font-size: 1.08rem;
+    background: transparent;
 
-    line-height: 1.75;
+    padding: 6px 2px;
 
-    max-width: 590px;
+    color: rgba(255, 255, 255, 0.65);
 
-    margin-bottom: 36px;
+    font-family: inherit;
+
+    font-size: 0.82rem;
+
+    font-weight: 700;
+
+    cursor: pointer;
+
+    transition:
+        color var(--transition-fast),
+        opacity var(--transition-fast);
 }
 
 
-/* Actions */
-
-.home-hero__actions {
-    display: flex;
-
-    gap: 16px;
-
-    flex-wrap: wrap;
-
-    margin-bottom: 70px;
-}
-
-
-/* Statistiques */
-
-.home-hero__statistics {
-    display: grid;
-
-    grid-template-columns:
-        repeat(4, minmax(100px, 1fr));
-
-    gap: 40px;
-
-    padding-top: 20px;
-
-    border-top:
-        1px solid rgba(255, 255, 255, 0.12);
-    width: min(100%, 850px);
-
-     margin-left: 30%;
-}
-
-.home-hero__statistic {
-    min-width: 0;
-     text-align: center;
-}
-
-.home-hero__statistic-number {
-    font-family: 'Manrope', sans-serif;
-
-    font-weight: 800;
-
-    font-size: 1.7rem;
+.main-navigation__language-link:hover {
 
     color: var(--white);
-
-    line-height: 1.2;
 }
 
-.home-hero__statistic-label {
-    font-size: 0.76rem;
 
-    line-height: 1.4;
+.main-navigation__language-link.active {
 
-    color: rgba(255, 255, 255, 0.58);
+    color: var(--white);
+}
 
-    margin: 6px auto 0;
 
-    max-width: 130px;
+.main-navigation__language-separator {
+
+    color: rgba(255, 255, 255, 0.3);
+
+    font-size: 0.8rem;
+
+    user-select: none;
+}
+
+
+/* =========================================================
+   NAVBAR SUR FOND CLAIR
+========================================================= */
+
+.main-navigation.is-light
+.main-navigation__language-link {
+
+    color: var(--text);
+}
+
+
+.main-navigation.is-light
+.main-navigation__language-link:hover,
+
+.main-navigation.is-light
+.main-navigation__language-link.active {
+
+    color: var(--primary-dark);
+}
+
+
+.main-navigation.is-light
+.main-navigation__language-separator {
+
+    color: var(--border);
 }
 
 @media (max-width: 720px) {
-
     /* Navbar */
 
     .main-navigation {
@@ -462,92 +360,7 @@
         font-size: 0.8rem;
     }
 
-
-    /* Container */
-
-    .container {
-        padding-left: 20px;
-        padding-right: 20px;
-    }
-
-
-    /* Sections */
-
-    .section-padding {
-        padding: 70px 0;
-    }
-
-
-    /* Hero */
-
-    .home-hero {
-        min-height: 100svh;
-    }
-
-    .home-hero__content {
-        padding: 130px 0 70px;
-    }
-
-    .home-hero__title {
-        font-size:
-            clamp(2.1rem, 10vw, 3rem);
-    }
-
-    .home-hero__description {
-        font-size: 1rem;
-    }
-
-    .home-hero__actions {
-        flex-direction: column;
-
-        align-items: stretch;
-
-        margin-bottom: 45px;
-    }
-
-    .home-hero__actions .button {
-        width: 100%;
-    }
-
-    .home-hero__statistics {
-        grid-template-columns:
-            repeat(2, 1fr);
-
-        gap: 26px 20px;
-    }
-
-
-    /* Section heading */
-
-    .section-heading {
-        margin-bottom: 40px;
-    }
-
-    .section-heading__title {
-        font-size: 1.8rem;
-    }
-
 }
 
 
-/* =========================================================
-   PETITS ÉCRANS
-========================================================= */
 
-@media (max-width: 480px) {
-    .home-hero__title {
-        font-size: 2.15rem;
-    }
-
-    .home-hero__statistics {
-        gap: 22px 15px;
-    }
-
-    .home-hero__statistic-number {
-        font-size: 1.45rem;
-    }
-
-    .home-hero__statistic-label {
-        font-size: 0.70rem;
-    }
-}

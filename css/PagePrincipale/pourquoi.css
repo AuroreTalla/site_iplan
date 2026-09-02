@@ -1,44 +1,19 @@
 /* =========================================================
-   RESET
-========================================================= */
-
-* {
-    margin: 0;
-    padding: 0;
-    box-sizing: border-box;
-}
-
-
-/* =========================================================
-   BODY
-========================================================= */
-
-body {
-    font-family: Arial, Helvetica, sans-serif;
-
-    background: #f76b70;
-
-    color: #222;
-
-    min-height: 100vh;
-}
-
-
-/* =========================================================
    SECTION WHY US
 ========================================================= */
 
 .why-us {
     width: 100%;
-
     min-height: 100vh;
 
     display: flex;
-
+    flex-direction: column;
     justify-content: center;
     align-items: center;
 
-    padding: 70px 30px;
+    padding: 105px 30px;
+
+    background: var(--light-blue);
 }
 
 
@@ -47,40 +22,59 @@ body {
 ========================================================= */
 
 .why-us-container {
-
-    width: min(1180px, 100%);
-
+    width: min(var(--container-width), 100%);
     min-height: 430px;
 
-    background: #ffffff;
+    background: var(--white);
 
-    border: 2px solid rgba(210, 50, 60, 0.55);
-
-    border-radius: 20px;
+    border: 1px solid var(--border);
+    border-radius: 22px;
 
     padding: 55px 60px;
 
     display: grid;
-
     grid-template-columns: 0.95fr 1.25fr;
 
     gap: 60px;
 
     position: relative;
-
     overflow: hidden;
 
-    box-shadow:
-        0 20px 50px rgba(0, 0, 0, 0.10);
+    box-shadow: var(--shadow-md);
 
     animation: containerAppear 0.8s ease forwards;
 }
 
 
-/* petite décoration */
+/* =========================================================
+   DÉCORATIONS
+========================================================= */
 
 .why-us-container::before {
+    content: "";
 
+    position: absolute;
+
+    width: 220px;
+    height: 220px;
+
+    border-radius: 50%;
+
+    background:
+        radial-gradient(
+            circle,
+            var(--primary-tint),
+            transparent 70%
+        );
+
+    top: -110px;
+    right: -110px;
+
+    pointer-events: none;
+}
+
+
+.why-us-container::after {
     content: "";
 
     position: absolute;
@@ -90,30 +84,15 @@ body {
 
     border-radius: 50%;
 
-    background: rgba(239, 68, 68, 0.05);
+    background:
+        radial-gradient(
+            circle,
+            var(--secondary-light),
+            transparent 70%
+        );
 
-    top: -90px;
-    right: -90px;
-
-    pointer-events: none;
-}
-
-
-.why-us-container::after {
-
-    content: "";
-
-    position: absolute;
-
-    width: 120px;
-    height: 120px;
-
-    border-radius: 50%;
-
-    background: rgba(239, 68, 68, 0.04);
-
-    bottom: -60px;
-    left: -60px;
+    bottom: -90px;
+    left: -90px;
 
     pointer-events: none;
 }
@@ -124,84 +103,12 @@ body {
 ========================================================= */
 
 .why-us-introduction {
-
     display: flex;
-
     flex-direction: column;
-
     justify-content: center;
 
     position: relative;
-
     z-index: 2;
-}
-
-
-/* =========================================================
-   LABEL
-========================================================= */
-
-.section-label {
-
-    display: inline-block;
-
-    width: fit-content;
-
-    font-size: 12px;
-
-    font-weight: 700;
-
-    letter-spacing: 2px;
-
-    color: #555;
-
-    margin-bottom: 12px;
-
-    position: relative;
-}
-
-
-.section-label::after {
-
-    content: "";
-
-    display: block;
-
-    width: 48px;
-
-    height: 3px;
-
-    background: #dbd4d4;
-
-    margin-top: 6px;
-
-    border-radius: 10px;
-}
-
-
-/* =========================================================
-   TITRE
-========================================================= */
-
-.why-us-introduction h1 {
-
-    font-family: Georgia, "Times New Roman", serif;
-
-    font-size: clamp(32px, 4vw, 46px);
-
-    font-weight: 500;
-
-    line-height: 1.12;
-
-    color: #171717;
-
-    margin-bottom: 22px;
-}
-
-
-.why-us-introduction h1 span {
-
-    color: #d93c45;
 }
 
 
@@ -210,79 +117,17 @@ body {
 ========================================================= */
 
 .why-us-introduction p {
+    max-width: 470px;
 
-    max-width: 400px;
+    font-size: 0.95rem;
 
-    font-size: 14px;
+    line-height: 1.75;
 
-    line-height: 1.8;
+    color: var(--text);
 
-    color: #666;
-
-    margin-bottom: 28px;
+    margin-bottom: 30px;
 }
 
-
-/* =========================================================
-   BOUTON
-========================================================= */
-
-.why-us-button {
-
-    width: fit-content;
-
-    display: inline-flex;
-
-    align-items: center;
-
-    gap: 12px;
-
-    padding: 12px 20px;
-
-    background: #e53943;
-
-    color: white;
-
-    text-decoration: none;
-
-    font-size: 12px;
-
-    font-weight: 700;
-
-    letter-spacing: 0.5px;
-
-    border-radius: 4px;
-
-    transition:
-        background 0.3s ease,
-        transform 0.3s ease,
-        box-shadow 0.3s ease;
-}
-
-
-.why-us-button i {
-
-    font-size: 11px;
-
-    transition: transform 0.3s ease;
-}
-
-
-.why-us-button:hover {
-
-    background: #c92e38;
-
-    transform: translateY(-3px);
-
-    box-shadow:
-        0 8px 20px rgba(229, 57, 67, 0.25);
-}
-
-
-.why-us-button:hover i {
-
-    transform: translateX(4px);
-}
 
 
 /* =========================================================
@@ -290,10 +135,9 @@ body {
 ========================================================= */
 
 .why-us-features {
-
     display: grid;
 
-    grid-template-columns: 1fr 1fr;
+    grid-template-columns: repeat(2, 1fr);
 
     align-content: center;
 
@@ -308,36 +152,37 @@ body {
 ========================================================= */
 
 .feature {
-
     display: flex;
 
     align-items: flex-start;
 
-    gap: 15px;
+    gap: 16px;
 
-    padding: 22px 25px;
+    padding: 24px 25px;
 
-    min-height: 110px;
+    min-height: 125px;
 
     transition:
-        transform 0.3s ease,
-        background 0.3s ease;
+        transform var(--transition-normal),
+        background-color var(--transition-normal);
 }
 
 
-/* séparateur vertical */
+/* =========================================================
+   SÉPARATEUR VERTICAL
+========================================================= */
 
 .feature:nth-child(2n) {
-
-    border-left: 1px solid #ddd;
+    border-left: 1px solid var(--border);
 }
 
 
-/* séparateur horizontal */
+/* =========================================================
+   SÉPARATEUR HORIZONTAL
+========================================================= */
 
 .feature:nth-child(n + 3) {
-
-    border-top: 1px solid #ddd;
+    border-top: 1px solid var(--border);
 }
 
 
@@ -346,29 +191,28 @@ body {
 ========================================================= */
 
 .feature-icon {
-
     flex-shrink: 0;
 
-    width: 42px;
-    height: 42px;
+    width: 46px;
+    height: 46px;
 
     display: flex;
 
-    justify-content: center;
     align-items: center;
+    justify-content: center;
 
-    border: 1px solid rgba(229, 57, 67, 0.35);
+    border-radius: 12px;
 
-    border-radius: 50%;
+    background: var(--primary-tint);
 
-    color: #e53943;
+    color: var(--primary-dark);
 
-    font-size: 16px;
+    font-size: 1rem;
 
     transition:
-        background 0.3s ease,
-        color 0.3s ease,
-        transform 0.3s ease;
+        background-color var(--transition-normal),
+        color var(--transition-normal),
+        transform var(--transition-normal);
 }
 
 
@@ -377,26 +221,26 @@ body {
 ========================================================= */
 
 .feature-content h2 {
+    font-family: 'Manrope', sans-serif;
 
-    font-size: 16px;
+    font-size: 1rem;
 
-    font-weight: 600;
+    font-weight: 700;
 
-    color: #333;
+    color: var(--heading);
 
-    margin-bottom: 7px;
+    margin-bottom: 8px;
 }
 
 
 .feature-content p {
+    font-size: 0.88rem;
 
-    font-size: 12px;
+    line-height: 1.65;
 
-    line-height: 1.6;
+    color: var(--text);
 
-    color: #777;
-
-    max-width: 210px;
+    max-width: 230px;
 }
 
 
@@ -405,20 +249,43 @@ body {
 ========================================================= */
 
 .feature:hover {
-
     transform: translateY(-4px);
 
-    background: rgba(229, 57, 67, 0.025);
+    background:
+        linear-gradient(
+            135deg,
+            rgba(66, 165, 245, 0.035),
+            rgba(98, 181, 74, 0.025)
+        );
 }
 
 
 .feature:hover .feature-icon {
+    background: var(--primary);
 
-    background: #e53943;
+    color: var(--white);
 
-    color: #ffffff;
+    transform: scale(1.06);
+}
 
-    transform: scale(1.08);
+
+/* =========================================================
+   ALTERNANCE COULEUR DES ICONES
+========================================================= */
+
+.feature:nth-child(2) .feature-icon,
+.feature:nth-child(4) .feature-icon {
+    background: var(--secondary-light);
+
+    color: var(--secondary-dark);
+}
+
+
+.feature:nth-child(2):hover .feature-icon,
+.feature:nth-child(4):hover .feature-icon {
+    background: var(--secondary);
+
+    color: var(--white);
 }
 
 
@@ -429,7 +296,6 @@ body {
 @keyframes containerAppear {
 
     from {
-
         opacity: 0;
 
         transform:
@@ -438,7 +304,6 @@ body {
     }
 
     to {
-
         opacity: 1;
 
         transform:
@@ -453,10 +318,10 @@ body {
 ========================================================= */
 
 .feature {
-
     opacity: 0;
 
-    animation: featureAppear 0.6s ease forwards;
+    animation:
+        featureAppear 0.6s ease forwards;
 }
 
 
@@ -483,7 +348,6 @@ body {
 @keyframes featureAppear {
 
     from {
-
         opacity: 0;
 
         transform:
@@ -491,7 +355,6 @@ body {
     }
 
     to {
-
         opacity: 1;
 
         transform:
@@ -504,33 +367,28 @@ body {
    TABLETTE
 ========================================================= */
 
-@media (max-width: 900px) {
+@media (max-width: 980px) {
+
+    .why-us {
+        padding: 90px 28px;
+    }
+
 
     .why-us-container {
 
         grid-template-columns: 1fr;
 
-        gap: 35px;
+        gap: 45px;
 
-        padding: 45px;
+        padding: 50px;
     }
+
 
     .why-us-introduction {
 
         align-items: center;
 
         text-align: center;
-    }
-
-    .why-us-introduction p {
-
-        max-width: 600px;
-    }
-
-    .section-label {
-
-        margin-left: auto;
-        margin-right: auto;
     }
 
 }
@@ -540,33 +398,29 @@ body {
    MOBILE
 ========================================================= */
 
-@media (max-width: 650px) {
+@media (max-width: 720px) {
 
     .why-us {
 
-        padding: 30px 15px;
+        padding: 70px 20px;
     }
 
 
     .why-us-container {
 
-        padding: 35px 25px;
+        padding: 40px 30px;
 
-        border-radius: 15px;
+        border-radius: 18px;
 
-        gap: 30px;
+        gap: 35px;
     }
 
 
-    .why-us-introduction h1 {
-
-        font-size: 32px;
-    }
 
 
     .why-us-introduction p {
 
-        font-size: 13px;
+        font-size: 0.9rem;
 
         line-height: 1.7;
     }
@@ -584,7 +438,7 @@ body {
 
         border-left: none !important;
 
-        border-top: 1px solid #ddd !important;
+        border-top: 1px solid var(--border) !important;
     }
 
 
@@ -598,7 +452,6 @@ body {
 
         max-width: none;
     }
-
 }
 
 
@@ -606,32 +459,68 @@ body {
    PETITS TELEPHONES
 ========================================================= */
 
-@media (max-width: 400px) {
+@media (max-width: 480px) {
 
-    .why-us-container {
+    .why-us {
 
-        padding: 30px 20px;
+        padding: 60px 15px;
     }
 
 
-    .why-us-introduction h1 {
+    .why-us-container {
 
-        font-size: 28px;
+        padding: 35px 22px;
     }
 
 
     .feature {
 
-        gap: 12px;
+        gap: 13px;
     }
 
 
     .feature-icon {
 
-        width: 38px;
-        height: 38px;
+        width: 42px;
+        height: 42px;
 
-        font-size: 14px;
+        font-size: 0.9rem;
     }
 
+
+    .feature-content h2 {
+
+        font-size: 0.95rem;
+    }
+
+
+    .feature-content p {
+
+        font-size: 0.83rem;
+    }
+
+
+    .why-us-button {
+
+        width: 100%;
+    }
+}
+
+
+/* =========================================================
+   ACCESSIBILITÉ
+========================================================= */
+
+@media (prefers-reduced-motion: reduce) {
+
+    .why-us *,
+    .why-us *::before,
+    .why-us *::after {
+
+        animation-duration: 0.01ms !important;
+
+        animation-iteration-count: 1 !important;
+
+        transition: none !important;
+    }
 }
