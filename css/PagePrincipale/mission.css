@@ -20,9 +20,9 @@
 .mission-container {
     position: relative;
 
-    width: min(480px, 92%);
+    width: min(520px, 92%);
 
-    min-height: 300px;
+    min-height: 400px;
 
     margin: 0 auto;
 
